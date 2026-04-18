@@ -1,6 +1,11 @@
+import sys
+from pathlib import Path
 from datetime import timedelta, datetime
 from airflow import DAG
 from airflow.operators.python import PythonOperator
+
+sys.path.append(str(Path(__file__).resolve().parent.parent))
+from src.models.model_scripts_for_dag import load_data, train_model, load_model
 
 default_args = {
     'owner': 'airflow',
@@ -20,37 +25,24 @@ dag = DAG(
     catchup=False,
 )
 
-def load_data():
-    # Теперь загружаем реальные данные
-    import pandas as pd
-    return pd.read_csv('data/wine_quality.csv')
-
-def train_model(data):
-    # И модель пока не обучаем
-    print("Представим, что тут обучилась модель...")
-    return "Обучение прошло успешно"
-
-def load_model():
-    # Сохранение модели
-    print("Сохранение модели")
-    return "path/to/model.pkl"
-
 load_data_task = PythonOperator(
     task_id='load_data',
     python_callable=load_data,
+    provide_context=True,
     dag=dag,
 )
 
 train_model_task = PythonOperator(
     task_id='train_model',
     python_callable=train_model,
-    op_kwargs={'data': load_data()},
+    provide_context=True,
     dag=dag,
 )
 
 load_model_task = PythonOperator(
     task_id='load_model',
     python_callable=load_model,
+    provide_context=True,
     dag=dag,
 )
 
