@@ -66,6 +66,7 @@ def load_model(**context):
     with open(metrics_path, 'w') as f:
         json.dump(metrics, f)
     subprocess.run(['dvc', 'add', str(Path(model_path).relative_to(PROJECT_ROOT)),
-                    str(metrics_path.relative_to(PROJECT_ROOT))], cwd=PROJECT_ROOT, check=True)
+                    str(metrics_path.relative_to(PROJECT_ROOT))],
+                   cwd=PROJECT_ROOT, check=True)
     subprocess.run(['dvc', 'push'], cwd=PROJECT_ROOT, check=True)
     print("Сохранение модели")
