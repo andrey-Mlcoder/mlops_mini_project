@@ -8,8 +8,6 @@ data/
 *.db
 *.env
 .idea/
-Dockerfile
-docker-compose.yaml
 .venv
 venv/
 .Python
