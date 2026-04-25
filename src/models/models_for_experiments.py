@@ -32,7 +32,8 @@ def train_linear_model(alpha=1, random_state=42,test_size=0.2):
          'MAE': mean_absolute_error(y_test, y_pred)}
     return model, metrics
 
-def train_random_forest_model(max_depth=10, min_samples_split=2, random_state=42, test_size=0.2, n_estimators=100):
+def train_random_forest_model(max_depth=10, min_samples_split=2,
+                              random_state=42, test_size=0.2, n_estimators=100):
     df = load_data()
     model = RandomForestRegressor(
         max_depth=max_depth,

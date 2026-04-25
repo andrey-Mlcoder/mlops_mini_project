@@ -11,7 +11,8 @@ from sklearn.metrics import mean_absolute_error
 from .config import config
 
 
-PROJECT_ROOT = Path(os.getenv('PROJECT_ROOT', Path(__file__).resolve().parent.parent.parent))
+PROJECT_ROOT = Path(os.getenv('PROJECT_ROOT',
+                              Path(__file__).resolve().parent.parent.parent))
 
 def load_data():
     # Загрузка данных из dvc
@@ -26,8 +27,9 @@ def train_model(**context):
     df = pd.read_csv(data_path)
     X = df.drop('quality', axis=1)
     y = df['quality']
-    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=config['test_size'],
-                                                        random_state=config['random_state'])
+    X_train, X_test, y_train, y_test = (
+        train_test_split(X, y, test_size=config['test_size'],
+        random_state=config['random_state']))
     model = RandomForestRegressor(
         max_depth=config['max_depth'],
         n_estimators=config['n_estimators'],
@@ -63,6 +65,7 @@ def load_model(**context):
     metrics_path = Path(model_path).parent / 'metrics.json'
     with open(metrics_path, 'w') as f:
         json.dump(metrics, f)
-    subprocess.run(['dvc', 'add', str(Path(model_path).relative_to(PROJECT_ROOT)), str(metrics_path.relative_to(PROJECT_ROOT))], cwd=PROJECT_ROOT, check=True)
+    subprocess.run(['dvc', 'add', str(Path(model_path).relative_to(PROJECT_ROOT)),
+                    str(metrics_path.relative_to(PROJECT_ROOT))], cwd=PROJECT_ROOT, check=True)
     subprocess.run(['dvc', 'push'], cwd=PROJECT_ROOT, check=True)
     print("Сохранение модели")

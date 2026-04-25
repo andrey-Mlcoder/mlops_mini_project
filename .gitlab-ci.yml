@@ -3,7 +3,7 @@ workflow:
     - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"
 
 lint:
-  image: python:3.8
+  image: python:3.10
   stage: test
   before_script:
     - pip install ruff
@@ -12,7 +12,7 @@ lint:
   allow_failure: true
 
 dvc:
-  image: python:3.8
+  image: python:3.10
   stage: test
   before_script:
     - pip install dvc dvc-s3
@@ -24,7 +24,7 @@ dvc:
 
 
 unit_test:
-  image: python:3.8
+  image: python:3.10
   stage: test
   before_script:
    - pip install -r requirements.txt
