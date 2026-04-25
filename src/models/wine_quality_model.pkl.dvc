@@ -1,0 +1,4 @@
+outs:
+- md5: 8994e57521c97b48e2d00fce10223234
+  size: 3260593
+  path: wine_quality_model.pkl

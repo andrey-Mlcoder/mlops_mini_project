@@ -1,0 +1,32 @@
+workflow:
+  rules:
+    - if: $CI_MERGE_REQUEST_TARGET_BRANCH_NAME == "master"
+
+lint:
+  image: python:3.8
+  stage: test
+  before_script:
+    - pip install ruff
+  script:
+    - ruff check .
+  allow_failure: true
+
+dvc:
+  image: python:3.8
+  stage: test
+  before_script:
+    - pip install dvc dvc-s3
+  script:
+    - dvc pull
+  variables:
+    AWS_ACCESS_KEY_ID: $AWS_ACCESS_KEY_ID
+    AWS_SECRET_ACCESS_KEY: $AWS_SECRET_ACCESS_KEY
+
+
+unit_test:
+  image: python:3.8
+  stage: test
+  before_script:
+   - pip install -r requirements.txt
+  script:
+    - pytest ./tests

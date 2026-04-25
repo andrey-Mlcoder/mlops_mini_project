@@ -46,6 +46,7 @@ def run_random_forest_grid():
         params = task.connect(config)
         model, metrics = train_random_forest_model(
             max_depth=params['max_depth'],
+            n_estimators=params['n_estimators'],
             random_state=42,
             test_size=0.2
         )

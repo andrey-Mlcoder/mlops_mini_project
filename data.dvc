@@ -1,6 +1,5 @@
+wdir: data
 outs:
-- md5: 8c4ae7c2f53adc246c2d64dc8e264738.dir
+- md5: 6a883fd98624e18c0b7ce251f4fab4fb
   size: 100951
-  nfiles: 1
-  hash: md5
-  path: data
+  path: winequality-red.csv
