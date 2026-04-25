@@ -6,7 +6,7 @@ lint:
   image: python:3.10
   stage: test
   before_script:
-    - pip install ruff
+   - pip install -r requirements.txt
   script:
     - ruff check .
   allow_failure: true
@@ -15,7 +15,7 @@ dvc:
   image: python:3.10
   stage: test
   before_script:
-    - pip install dvc dvc-s3
+   - pip install -r requirements.txt
   script:
     - dvc pull
   variables:
