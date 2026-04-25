@@ -29,4 +29,4 @@ unit_test:
   before_script:
    - pip install -r requirements.txt
   script:
-    - pytest ./tests
+     - PYTHONPATH=. pytest ./tests
